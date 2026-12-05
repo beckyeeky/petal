@@ -90,4 +90,8 @@ final class ArchiveHandler: NSObject {
 	static func getCompressionLevel() -> Int {
 		UserDefaults.standard.integer(forKey: "Feather.compressionLevel")
 	}
+
+	func clean() {
+		try? _fileManager.removeItem(at: _uniqueWorkDir)
+	}
 }

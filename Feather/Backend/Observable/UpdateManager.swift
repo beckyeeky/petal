@@ -55,6 +55,22 @@ final class UpdateManager: ObservableObject {
 		
 		let repositories = await _fetchRepositories(from: sources)
 		updates = _findUpdates(repositories: repositories, localApps: localApps)
+		SignedAppUpdater.shared.offer(Array(updates.values))
+	}
+
+	func evaluateSignedUpdates(from repositories: [AltSource: ASRepository]) {
+		guard !isChecking, SignedAppUpdater.shared.stage == nil else { return }
+		let request: NSFetchRequest<Signed> = Signed.fetchRequest()
+		guard let apps = try? Storage.shared.context.fetch(request) else { return }
+		let signedUUIDs = Set(apps.compactMap(\.uuid))
+		updates = updates.filter { !signedUUIDs.contains($0.key) }
+		let found = _findUpdates(repositories: Array(repositories), localApps: apps.map { $0 as AppInfoPresentable })
+		updates.merge(found) { _, new in new }
+		SignedAppUpdater.shared.offer(Array(found.values))
+	}
+
+	func didReplace(_ update: AppUpdate) {
+		updates.removeValue(forKey: update.localUUID)
 	}
 	
 	private func _fetchRepositories(from sources: [AltSource]) async -> [(AltSource, ASRepository)] {
@@ -114,7 +130,11 @@ final class UpdateManager: ObservableObject {
 			let sourceAppIdentifier: String
 			let sourceAppVersion: String?
 			let storedSourceURL: URL
-			if let directMetadata = metadataByUUID[localUUID] {
+			if localApp.isSigned, let snapshot = SigningSnapshot.read(for: localUUID) {
+				sourceAppIdentifier = snapshot.originalBundleID
+				sourceAppVersion = snapshot.sourceVersion
+				storedSourceURL = snapshot.sourceURL
+			} else if let directMetadata = metadataByUUID[localUUID] {
 				guard
 					let metadataSourceAppIdentifier = directMetadata.sourceAppIdentifier,
 					let metadataSourceURL = directMetadata.sourceRepositoryURL
@@ -173,7 +193,8 @@ final class UpdateManager: ObservableObject {
 					continue
 				}
 				
-				guard remoteVersion != sourceAppVersion else {
+				guard let localVersion = sourceAppVersion ?? localApp.version,
+					  remoteVersion.compare(localVersion, options: .numeric) == .orderedDescending else {
 					continue
 				}
 				
@@ -194,7 +215,7 @@ final class UpdateManager: ObservableObject {
 					localUUID: localUUID,
 					localVersion: sourceAppVersion ?? localApp.version,
 					remoteVersion: remoteVersion,
-					appName: remoteApp.currentName,
+					appName: localApp.name ?? remoteApp.currentName,
 					bundleIdentifier: sourceAppIdentifier,
 					downloadURL: downloadURL,
 					sourceURL: sourceURL,

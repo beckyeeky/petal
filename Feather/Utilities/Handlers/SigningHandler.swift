@@ -9,10 +9,14 @@ import Foundation
 import ZsignC
 import UIKit
 import OSLog
+import NimbleExtensions
 
 final class SigningHandler: NSObject {
 	private let _fileManager = FileManager.default
 	private let _uuid = UUID().uuidString
+	var signedUUID: String { _uuid }
+	private let _sourceBundle: URL?
+	private let _provenance: SourceAppProvenance?
 	private var _movedAppPath: URL?
 	// using uuid string is the best way to find the
 	// app we want to sign, it does not matter what
@@ -29,16 +33,23 @@ final class SigningHandler: NSObject {
 	var appIcon: UIImage?
 	var appCertificate: CertificatePair?
 	
-	init(app: AppInfoPresentable, options: Options = OptionsManager.shared.options) {
+	init(
+		app: AppInfoPresentable,
+		options: Options = OptionsManager.shared.options,
+		sourceBundle: URL? = nil,
+		provenance: SourceAppProvenance? = nil
+	) {
 		self._app = app
 		self._options = options
+		self._sourceBundle = sourceBundle
+		self._provenance = provenance
 		self._uniqueWorkDir = _fileManager.temporaryDirectory
 			.appendingPathComponent("FeatherSigning_\(_uuid)", isDirectory: true)
 		super.init()
 	}
 	
 	func copy() async throws {
-		guard let appUrl = Storage.shared.getAppDirectory(for: _app) else {
+		guard let appUrl = _sourceBundle ?? Storage.shared.getAppDirectory(for: _app) else {
 			throw SigningFileHandlerError.appNotFound
 		}
 
@@ -59,11 +70,14 @@ final class SigningHandler: NSObject {
 		guard
 			let infoDictionary = NSDictionary(
 				contentsOf: movedAppPath.appendingPathComponent("Info.plist")
-			)!.mutableCopy() as? NSMutableDictionary
+			)?.mutableCopy() as? NSMutableDictionary
 		else {
 			throw SigningFileHandlerError.infoPlistNotFound
 		}
 		
+		let originalIdentifier = infoDictionary["CFBundleIdentifier"] as? String
+		let originalVersion = infoDictionary["CFBundleShortVersionString"] as? String
+		let savedOptions = _options
 		if
 			let identifier = _options.appIdentifier,
 			let oldIdentifier = infoDictionary["CFBundleIdentifier"] as? String
@@ -123,10 +137,19 @@ final class SigningHandler: NSObject {
 			throw SigningFileHandlerError.missingCertifcate
 		}
 		
-		try await self.move()
-		try await self.addToDatabase()
-		
 		if let error = handler.hadError {
+			throw error
+		}
+
+		try await self.move()
+		do {
+			try await self.addToDatabase(
+				originalIdentifier: originalIdentifier,
+				originalVersion: originalVersion,
+				options: savedOptions
+			)
+		} catch {
+			try? _fileManager.removeItem(at: _fileManager.signed(_uuid))
 			throw error
 		}
 	}
@@ -148,19 +171,48 @@ final class SigningHandler: NSObject {
 		try? _fileManager.removeItem(at: _uniqueWorkDir)
 	}
 	
-	func addToDatabase() async throws {
+	@MainActor
+	private func addToDatabase(originalIdentifier: String?, originalVersion: String?, options: Options) async throws {
 		let app = try await _directory()
 		
 		guard let appUrl = _fileManager.getPath(in: app, for: "app") else {
-			return
+			throw SigningFileHandlerError.appNotFound
 		}
 		
+		let bundle = Bundle(url: appUrl)
+		let metadata = Storage.shared.sourceMetadata(for: _app)
+		let previousSnapshot = _app.isSigned ? _app.uuid.flatMap { SigningSnapshot.read(for: $0) } : nil
+		if
+			options.signingOption == .default,
+			let certificateUUID = appCertificate?.uuid,
+			let sourceURL = _provenance?.sourceRepositoryURL ?? previousSnapshot?.sourceURL ?? metadata?.sourceRepositoryURL ?? _app.source,
+			let originalBundleID = _provenance?.sourceAppIdentifier ?? previousSnapshot?.originalBundleID ?? metadata?.sourceAppIdentifier ?? originalIdentifier,
+			let payloadBundleID = previousSnapshot?.payloadBundleID ?? originalIdentifier,
+			let sourceVersion = _provenance?.sourceAppVersion ?? previousSnapshot?.sourceVersion ?? metadata?.sourceAppVersion ?? originalVersion,
+			let targetBundleID = bundle?.bundleIdentifier
+		{
+			let snapshot = SigningSnapshot(
+				sourceURL: sourceURL,
+				originalBundleID: originalBundleID,
+				payloadBundleID: payloadBundleID,
+				sourceVersion: sourceVersion,
+				targetBundleID: targetBundleID,
+				certificateUUID: certificateUUID,
+				options: options,
+				icon: appIcon?.pngData()
+			)
+			do {
+				try snapshot.write(to: app)
+			} catch {
+				if _provenance != nil { throw error }
+				Logger.signing.error("Could not save signing options: \(error.localizedDescription)")
+			}
+		}
+
 		await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-			let bundle = Bundle(url: appUrl)
-			
 			Storage.shared.addSigned(
 				uuid: _uuid,
-				source: _app.source,
+				source: _provenance?.sourceRepositoryURL ?? _app.source,
 				certificate: _options.signingOption != .default ? nil : appCertificate,
 				appName: bundle?.name,
 				appIdentifier: bundle?.bundleIdentifier,
@@ -172,11 +224,11 @@ final class SigningHandler: NSObject {
 			}
 		}
 		
-		Storage.shared.copySourceMetadata(
-			from: _app.uuid,
-			to: _uuid,
-			kind: .signed
-		)
+		if let provenance = _provenance {
+			Storage.shared.addSourceMetadata(for: _uuid, kind: .signed, provenance: provenance)
+		} else {
+			Storage.shared.copySourceMetadata(from: _app.uuid, to: _uuid, kind: .signed)
+		}
 	}
 	
 	private func _directory() async throws -> URL {

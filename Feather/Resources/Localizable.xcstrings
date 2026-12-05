@@ -600,6 +600,182 @@
         }
       }
     },
+    "A saved signing file or custom icon is unavailable." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到保存的签名文件或自定义图标。"
+          }
+        }
+      }
+    },
+    "Downloading update…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下载更新…"
+          }
+        }
+      }
+    },
+    "Import an IDevice pairing file to install updates automatically." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请导入 IDevice 配对文件以自动安装更新。"
+          }
+        }
+      }
+    },
+    "Install Update" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装更新"
+          }
+        }
+      }
+    },
+    "Installing via IDevice…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在通过 IDevice 安装…"
+          }
+        }
+      }
+    },
+    "Petal will reuse the saved signing settings and remove the previous package after IDevice confirms installation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Petal 将沿用保存的签名设置，并在 IDevice 确认安装成功后删除旧版安装包。"
+          }
+        }
+      }
+    },
+    "Sign Manually" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手动签名"
+          }
+        }
+      }
+    },
+    "Signing update…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在签名…"
+          }
+        }
+      }
+    },
+    "The original app or signing configuration is unavailable. Choose Sign Manually to continue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到原应用或签名配置。请选择手动签名继续。"
+          }
+        }
+      }
+    },
+    "The original signing certificate is unavailable or expired." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原签名证书不可用或已过期。"
+          }
+        }
+      }
+    },
+    "The update package does not match the original app or its signed Bundle ID." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新包的 Bundle ID 与原应用或签名后的应用不匹配。"
+          }
+        }
+      }
+    },
+    "This version has no saved signing options. Download it to sign manually." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此版本没有已保存的签名配置。你可以下载新版并手动签名。"
+          }
+        }
+      }
+    },
+    "Update failed. The previous package was kept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新失败，旧版安装包已保留。"
+          }
+        }
+      }
+    },
+    "Update installed. Cleanup could not be completed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新已安装，旧版安装包清理未完成。"
+          }
+        }
+      }
+    },
+    "Update installed. The previous package was removed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新已安装，旧版安装包已删除。"
+          }
+        }
+      }
+    },
+    "Use another installer to update Petal itself." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请使用其他安装工具更新 Petal。"
+          }
+        }
+      }
+    },
     "💜 This couldn't of been done without my sponsors!" : {
       "extractionState" : "manual",
       "localizations" : {

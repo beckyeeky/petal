@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "3379C1B82DA869A1004372DA"
-               BuildableName = "Feather.app"
-               BlueprintName = "Feather"
+               BuildableName = "Petal.app"
+               BlueprintName = "Petal"
                ReferencedContainer = "container:Feather.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -45,8 +45,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "3379C1B82DA869A1004372DA"
-            BuildableName = "Feather.app"
-            BlueprintName = "Feather"
+            BuildableName = "Petal.app"
+            BlueprintName = "Petal"
             ReferencedContainer = "container:Feather.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -62,8 +62,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "3379C1B82DA869A1004372DA"
-            BuildableName = "Feather.app"
-            BlueprintName = "Feather"
+            BuildableName = "Petal.app"
+            BlueprintName = "Petal"
             ReferencedContainer = "container:Feather.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

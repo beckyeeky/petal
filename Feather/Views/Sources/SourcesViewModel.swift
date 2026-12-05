@@ -77,5 +77,8 @@ final class SourcesViewModel: ObservableObject {
 				}
 			}
 		}
+		await MainActor.run {
+			UpdateManager.shared.evaluateSignedUpdates(from: self.sources)
+		}
 	}
 }

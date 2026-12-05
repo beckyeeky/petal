@@ -36,9 +36,11 @@ struct SigningView: View {
 	}
 	
 	var app: AppInfoPresentable
+	private let updateBundleID: String?
 	
-	init(app: AppInfoPresentable) {
+	init(app: AppInfoPresentable, updateBundleID: String? = nil) {
 		self.app = app
+		self.updateBundleID = updateBundleID
 		let storedCert = UserDefaults.standard.integer(forKey: "feather.selectedCert")
 		__temporaryCertificate = State(initialValue: storedCert)
 	}
@@ -142,6 +144,9 @@ struct SigningView: View {
 				let newName = _temporaryOptions.displayNames[currentName]
 			{
 				_temporaryOptions.appName = newName
+			}
+			if let updateBundleID {
+				_temporaryOptions.appIdentifier = updateBundleID
 			}
 		}
 	}

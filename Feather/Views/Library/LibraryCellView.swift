@@ -14,8 +14,6 @@ struct LibraryCellView: View {
 	@Environment(\.horizontalSizeClass) private var horizontalSizeClass
 	@Environment(\.editMode) private var editMode
 	@ObservedObject private var updateManager = UpdateManager.shared
-	@State private var _signedUpdateConfirmation: AppUpdate?
-	@State private var _isSignedUpdateConfirmationPresented = false
 
 	var certInfo: Date.ExpirationInfo? {
 		Storage.shared.getCertificate(from: app)?.expiration?.expirationInfo()
@@ -102,25 +100,6 @@ struct LibraryCellView: View {
 				_actions(for: app)
 			}
 		}
-		.confirmationDialog(
-			.localized("Update Available"),
-			isPresented: $_isSignedUpdateConfirmationPresented,
-			titleVisibility: .visible
-		) {
-			Button(.localized("Install Current Version"), systemImage: "square.and.arrow.down") {
-				selectedInstallAppPresenting = AnyApp(base: app)
-			}
-			if let update = _signedUpdateConfirmation {
-				Button(.localized("Download Update"), systemImage: "arrow.down.circle") {
-					_startUpdateDownload(update)
-				}
-			}
-			Button(.localized("Cancel"), role: .cancel) {}
-		} message: {
-			if let update = _signedUpdateConfirmation {
-				Text(verbatim: "\(update.appName) \(update.remoteVersion)")
-			}
-		}
 	}
 	
 	private var _desc: String {
@@ -173,8 +152,7 @@ extension LibraryCellView {
 		if let update = updateManager.update(for: app) {
 			Button(.localized("Update"), systemImage: "arrow.down.circle") {
 				if app.isSigned {
-					_signedUpdateConfirmation = update
-					_isSignedUpdateConfirmationPresented = true
+					SignedAppUpdater.shared.requestConfirmation(for: update)
 				} else {
 					_startUpdateDownload(update)
 				}
@@ -212,11 +190,10 @@ extension LibraryCellView {
 			if let update = updateManager.update(for: app) {
 				if app.isSigned {
 					Button {
-						_signedUpdateConfirmation = update
-						_isSignedUpdateConfirmationPresented = true
+						SignedAppUpdater.shared.requestConfirmation(for: update)
 					} label: {
 						FRExpirationPillView(
-							title: .localized("Install"),
+							title: .localized("Update"),
 							revoked: certRevoked,
 							expiration: certInfo
 						)

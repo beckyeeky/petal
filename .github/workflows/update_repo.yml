@@ -7,6 +7,8 @@ on:
 jobs:
   build:
     runs-on: macos-latest
+    permissions:
+      contents: write
 
     steps:
       - uses: actions/checkout@v3
@@ -23,13 +25,20 @@ jobs:
           DATE="${{ github.event.release.published_at }}"
           VERSION="${TAG#v}"
 
-          DOWNLOAD_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/Feather.ipa"
+          DOWNLOAD_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/Petal.ipa"
 
           jq \
             --arg version "$VERSION" \
             --arg date "$DATE" \
             --arg url "$DOWNLOAD_URL" \
+            --arg website "${{ github.server_url }}/${{ github.repository }}" \
             '
+            .name = "Petal Repository" |
+            .identifier = "io.github.beckyeeky.petal-repo" |
+            .website = $website |
+            .apps[0].name = "Petal" |
+            .apps[0].localizedDescription = "Petal is an on-device iOS signing and installation tool based on Feather." |
+            .news = [] |
             .apps[0].version = $version |
             .apps[0].versionDate = $date |
             .apps[0].downloadURL = $url |
