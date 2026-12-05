@@ -31,7 +31,7 @@ jobs:
       - name: Get Version
         id: get_version
         run: |
-          VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" _build/Payload/*.app/Info.plist)
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" _build/Payload/Petal.app/Contents/Info.plist)
           echo "VERSION=${VERSION}" >> $GITHUB_ENV
 
       - name: Upload build artifacts
