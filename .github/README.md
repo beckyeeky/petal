@@ -1,6 +1,5 @@
 # Petal（花瓣）
 [![GitHub License](https://img.shields.io/github/license/claration/Feather?color=%23C96FAD)](https://github.com/claration/Feather/blob/main/LICENSE)
-[![Sponsor Me](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/khcrysalis)
 
 <div align="center">
 
@@ -44,13 +43,6 @@ Localizations are located in `Feather/Resources/Localizable.xcstrings`.
 To add a new language, open Xcode and use the interface to add/contribute to languages.
 
 To properly contribute and test potentially test localizations, you can head over to the [contributing guide](./CONTRIBUTING.md).
-
-## Sponsors
-
-| Thanks to all my [sponsors](https://github.com/sponsors/claration)!! |
-|:--------------------------------------------------------------------:|
-| <img src="https://sponsors.claration.dev/sponsors.png">              |
-| _**"samara is cute" - Vendicated**_                                  |
 
 ## Acknowledgements
 
