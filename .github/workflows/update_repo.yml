@@ -37,6 +37,7 @@ jobs:
             .identifier = "io.github.beckyeeky.petal-repo" |
             .website = $website |
             .apps[0].name = "Petal" |
+            .apps[0].bundleIdentifier = "thewonderofyou.Petal" |
             .apps[0].localizedDescription = "Petal is an on-device iOS signing and installation tool based on Feather." |
             .news = [] |
             .apps[0].version = $version |
