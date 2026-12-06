@@ -7,7 +7,7 @@
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER).userTask.*</string>
-		<string>dev.madebynuz.dev.feather.release-refresh</string>
+		<string>top.b3ck.Petal.release-refresh</string>
 	</array>
 	<key>CFBundleDocumentTypes</key>
 	<array>

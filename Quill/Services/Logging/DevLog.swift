@@ -282,7 +282,7 @@ final class DevLog: NSObject, @unchecked Sendable {
 		var allowed = CharacterSet.urlQueryAllowed
 		allowed.remove(charactersIn: "&=+#?")
 		func encode(_ value: String) -> String { value.addingPercentEncoding(withAllowedCharacters: allowed) ?? "" }
-		return URL(string: "https://github.com/NuzProjects/Quill/issues/new?template=bug.yml&title=\(encode(title))&text=\(encode(body))")
+		return URL(string: "https://github.com/beckyeeky/petal/issues/new?template=bug.yml&title=\(encode(title))&text=\(encode(body))")
 	}
 
 	static let deviceSummary: String = {

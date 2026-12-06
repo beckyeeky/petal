@@ -5,7 +5,7 @@ set -uo pipefail
 APP="$1"
 OUT="$2"
 KIND="$3"
-BUNDLE="dev.madebynuz.dev.feather"
+BUNDLE="top.b3ck.Petal"
 mkdir -p "$OUT"
 
 pick_device_type() {
@@ -186,7 +186,7 @@ if ! locate "LiveContainer" >/dev/null 2>&1; then
 	wait_for "Sources"
 	sleep 3
 fi
-add_source "https://raw.githubusercontent.com/NuzProjects/Quill/refs/heads/main/source.json"
+add_source "https://raw.githubusercontent.com/beckyeeky/petal/refs/heads/main/source.json"
 add_source "https://raw.githubusercontent.com/Aidoku/Aidoku/altstore/apps.json"
 sleep 3
 

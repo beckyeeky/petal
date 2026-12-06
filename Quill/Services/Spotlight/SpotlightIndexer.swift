@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 /// shows it and tapping the result opens it in Quill.
 @MainActor
 enum SpotlightIndexer {
-	private static let domain = "dev.madebynuz.quill.library"
+	private static let domain = "top.b3ck.petal.library"
 	private static let indexedKey = "Quill.spotlightIndexed"
 	private static var iconCache: [String: Data] = [:]
 

@@ -31,7 +31,7 @@ struct RemoteConfigData: Codable, Equatable {
 @MainActor
 final class RemoteConfig: ObservableObject {
 	static let shared = RemoteConfig()
-	static let url = URL(string: "https://raw.githubusercontent.com/NuzProjects/Quill/main/remote-config.json")!
+	static let url = URL(string: "https://raw.githubusercontent.com/beckyeeky/petal/main/remote-config.json")!
 
 	private static let cacheKey = "RemoteConfig.cache"
 	private static let seenAnnouncementKey = "RemoteConfig.seenAnnouncement"

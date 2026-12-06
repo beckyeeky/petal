@@ -4,7 +4,7 @@ import SwiftUI
 @MainActor
 final class QuillUpdater: ObservableObject {
 	static let shared = QuillUpdater()
-	static let repository = try! GitHubRepository("NuzProjects/Quill")
+	static let repository = try! GitHubRepository("beckyeeky/petal")
 
 	enum Phase: Equatable { case idle, checking, downloading, signing, ready, failed(String) }
 
@@ -127,8 +127,10 @@ final class QuillUpdater: ObservableObject {
 			}
 			return
 		}
-		// Releases ship Quill.ipa; older ones only have Feather.ipa.
-		guard let asset = release.matchingAsset(named: "Quill.ipa") ?? release.matchingAsset(named: "Feather.ipa") else {
+		// Releases ship Petal.ipa; fall back to Quill.ipa or Feather.ipa for compatibility.
+		guard let asset = release.matchingAsset(named: "Petal.ipa")
+			?? release.matchingAsset(named: "Quill.ipa")
+			?? release.matchingAsset(named: "Feather.ipa") else {
 			_fail(.localized("This release doesn't include Quill.ipa, so it can't be installed from here."))
 			return
 		}
@@ -142,7 +144,7 @@ final class QuillUpdater: ObservableObject {
 				let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
 				try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
 				defer { try? FileManager.default.removeItem(at: folder) }
-				let ipa = folder.appendingPathComponent("Quill.ipa")
+				let ipa = folder.appendingPathComponent(asset.name)
 				try FileManager.default.moveItem(at: temporary, to: ipa)
 
 				let previous = ((try? Storage.shared.context.fetch(Imported.fetchRequest())) ?? []).first { $0.identifier == Bundle.main.bundleIdentifier }

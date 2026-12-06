@@ -96,11 +96,11 @@ struct SettingsView: View {
 				_directories()
 
 				NBSection(.localized("GitHub")) {
-					Button { UIApplication.open("https://github.com/NuzProjects/Quill") } label: {
+					Button { UIApplication.open("https://github.com/beckyeeky/petal") } label: {
 						Label { Text("Star on GitHub") } icon: { Image("GitHubMark").renderingMode(.template) }
 					}
 					Button("Report an Issue", systemImage: "exclamationmark.bubble") {
-						UIApplication.open("https://github.com/NuzProjects/Quill/issues/new/choose")
+						UIApplication.open("https://github.com/beckyeeky/petal/issues/new/choose")
 					}
 					NavigationLink(destination: AboutView()) {
 						Label(.localized("About"), systemImage: "info.circle")
